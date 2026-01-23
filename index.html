@@ -155,12 +155,15 @@
             position: relative;
             height: 500px;
             background: #f4f6f8;
-            dark: background: #1e293b;
             border-radius: 20px;
             overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
+        }
+
+        .dark .product-viz {
+            background: #1e293b;
         }
 
         .foil-card {
@@ -261,9 +264,7 @@
                 <!-- Logo Area -->
                 <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer">
                     <div class="text-3xl font-display font-bold tracking-tighter">
-                        <span class="text-brand-blue dark:text-sky-400">UNI</span><span
-                            class="text-slate-800 dark:text-white">FOIL</span><sup
-                            class="text-xs text-slate-400">®</sup>
+                        <img src="unifoil-logo-1024x379.webp" class="w-32" alt="Logo">
                     </div>
                 </div>
 
@@ -349,7 +350,7 @@
                 </div>
 
                 <!-- Main Visual (Flower/Nature + Holographic) -->
-                <div class="relative z-10 w-full max-w-md">
+                <div class="relative z-10 w-full max-w-lg">
                     <!-- Image logic: Using a placeholder that looks like a metallic/holographic flower
                      https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=1000&auto=format&fit=crop -->
 
@@ -583,7 +584,7 @@
                         Branży spożywczej</h2>
                 </div>
                 <p class="max-w-md text-slate-600 dark:text-slate-400 text-sm">
-                    Nasz polski zakład oferuje specjalistyczne produkty laminowane, spełniające rygorystyczne normy
+                    Nasz zakład oferuje specjalistyczne produkty laminowane, spełniające rygorystyczne normy
                     kontaktu z żywnością.
                 </p>
             </div>
