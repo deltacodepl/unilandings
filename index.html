@@ -1,18 +1,21 @@
 <!DOCTYPE html>
 <html lang="pl" class="scroll-smooth">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Unifoil - Laminacja i Uszlachetnianie Premium</title>
-    
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;800&family=Montserrat:wght@500;700;900&display=swap" rel="stylesheet">
-    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;800&family=Montserrat:wght@500;700;900&display=swap"
+        rel="stylesheet">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
     <!-- Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -30,16 +33,26 @@
                         uniblue: '#0F172A',
                         unigrey: '#F8FAFC',
                         accent: '#3B82F6',
+                        brand: {
+                            blue: '#005596',
+                            cyan: '#00AEEF',
+                            green: '#7AC143',
+                            dark: '#0F172A',
+                            light: '#F8FAFC'
+                        }
                     },
                     backgroundImage: {
                         'holo-gradient': 'linear-gradient(135deg, #FF0080 0%, #7928CA 50%, #FF0080 100%)',
                         'silver-gradient': 'linear-gradient(135deg, #E2E2E2 0%, #9CA3AF 50%, #E2E2E2 100%)',
+                        'foil-gradient': 'linear-gradient(135deg, #f0f0f0 0%, #d4d4d4 25%, #ffffff 50%, #d4d4d4 75%, #f0f0f0 100%)',
+                        'dark-foil': 'linear-gradient(135deg, #334155 0%, #1e293b 25%, #475569 50%, #1e293b 75%, #334155 100%)',
+                        'hero-glow': 'conic-gradient(at center top, #7AC143, #00AEEF, #5b21b6, #db2777, #7AC143)',
                     }
                 }
             }
         }
     </script>
-    
+
     <style>
         /* Custom Holographic Text Effect */
         .text-holo {
@@ -48,7 +61,7 @@
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
-        
+
         .dark .text-holo {
             background: linear-gradient(to right, #f472b6, #a78bfa, #60a5fa);
             -webkit-background-clip: text;
@@ -56,10 +69,54 @@
             background-clip: text;
         }
 
+        /* Custom Utilities for Metallic Effects */
+        .text-gradient-foil {
+            background: linear-gradient(to right, #005596, #00AEEF, #7AC143);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .metallic-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .dark .metallic-card {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .foil-accent {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .foil-accent::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(115deg, transparent 0%, rgba(255, 255, 255, 0.4) 45%, rgba(255, 255, 255, 0.0) 55%, transparent 100%);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        .foil-accent:hover::after {
+            transform: translateX(50%);
+            transition: transform 0.6s;
+        }
+
         /* Smooth geometric reveal */
         .card-hover {
             transition: all 0.3s ease;
         }
+
         .card-hover:hover {
             transform: translateY(-5px);
             box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
@@ -71,6 +128,7 @@
             backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.5);
         }
+
         .dark .glass-card {
             background: rgba(30, 41, 59, 0.6);
             border: 1px solid rgba(255, 255, 255, 0.1);
@@ -80,6 +138,7 @@
         .hover-lift {
             transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
+
         .hover-lift:hover {
             transform: translateY(-5px);
         }
@@ -96,7 +155,7 @@
             position: relative;
             height: 500px;
             background: #f4f6f8;
-            dark:background: #1e293b;
+            dark: background: #1e293b;
             border-radius: 20px;
             overflow: hidden;
             display: flex;
@@ -107,20 +166,25 @@
         .foil-card {
             width: 300px;
             height: 400px;
-            background: red;
+            background: url('2025-04-23_11-07-48_UTC_3.jpg') center center/cover no-repeat;
             position: relative;
             transform: rotate(-5deg);
-            box-shadow: 20px 20px 60px rgba(0,0,0,0.2);
+            box-shadow: 20px 20px 60px rgba(0, 0, 0, 0.2);
             transition: transform 0.5s ease;
             overflow: hidden;
         }
+
         .foil-card::before {
             content: '';
             position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 40%, rgba(255,255,255,0.4) 100%);
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0.4) 100%);
             z-index: 2;
         }
+
         .foil-text {
             position: absolute;
             bottom: 30px;
@@ -129,9 +193,12 @@
             font-weight: 800;
             font-size: 2rem;
             z-index: 3;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
         }
-        .foil-card:hover { transform: rotate(0deg) scale(1.02); }
+
+        .foil-card:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
 
         .section-header {
             margin-bottom: 32px;
@@ -157,13 +224,16 @@
                 grid-template-columns: 1fr;
                 gap: 32px;
             }
+
             .product-viz {
                 height: 300px;
             }
+
             .foil-card {
                 width: 200px;
                 height: 300px;
             }
+
             .foil-text {
                 font-size: 1.5rem;
                 bottom: 20px;
@@ -172,36 +242,67 @@
         }
     </style>
 </head>
+
 <body class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
 
     <!-- Theme Toggle (Fixed) -->
-    <button id="theme-toggle" class="fixed bottom-6 right-6 z-50 p-3 rounded-full bg-slate-200 dark:bg-slate-800 shadow-lg hover:scale-110 transition-transform">
+    <!-- Theme Toggle (Fixed) -->
+    <button
+        class="js-theme-toggle fixed bottom-6 right-6 z-50 p-3 rounded-full bg-slate-200 dark:bg-slate-800 shadow-lg hover:scale-110 transition-transform">
         <i data-lucide="sun" class="w-6 h-6 block dark:hidden"></i>
         <i data-lucide="moon" class="w-6 h-6 hidden dark:block text-white"></i>
     </button>
 
     <!-- Navigation -->
-    <nav class="fixed w-full z-40 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-100 dark:border-slate-800">
-        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
-            <div class="flex items-center gap-2">
-                <div class="w-8 h-8 bg-gradient-to-br from-blue-600 to-purple-600 rounded-sm"></div>
-                <span class="text-2xl font-bold tracking-tight">UNIFOIL</span>
-            </div>
-            
-            <div class="hidden md:flex gap-8 text-sm font-semibold tracking-wide text-slate-600 dark:text-slate-400">
-                <a href="#oferta" class="hover:text-blue-600 dark:hover:text-white transition-colors">OFERTA</a>
-                <a href="#unilustre" class="hover:text-blue-600 dark:hover:text-white transition-colors">TECHNOLOGIA</a>
-                <a href="#o-nas" class="hover:text-blue-600 dark:hover:text-white transition-colors">O NAS</a>
-            </div>
+    <nav
+        class="fixed w-full z-50 top-0 transition-all duration-300 metallic-card border-b-0 border-b-slate-200 dark:border-b-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo Area -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer">
+                    <div class="text-3xl font-display font-bold tracking-tighter">
+                        <span class="text-brand-blue dark:text-sky-400">UNI</span><span
+                            class="text-slate-800 dark:text-white">FOIL</span><sup
+                            class="text-xs text-slate-400">®</sup>
+                    </div>
+                </div>
 
-            <a href="#kontakt" class="hidden md:inline-flex px-6 py-2.5 bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-bold rounded-sm hover:opacity-90 transition-opacity">
-                WYCENA
-            </a>
-            
-            <!-- Mobile Menu Icon -->
-            <button class="md:hidden">
-                <i data-lucide="menu" class="w-6 h-6"></i>
-            </button>
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#unilustre"
+                        class="font-medium hover:text-brand-blue dark:hover:text-brand-cyan transition">Unilustre®</a>
+                    <a href="#oferta"
+                        class="font-medium hover:text-brand-blue dark:hover:text-brand-cyan transition">Oferta</a>
+                    <a href="#zrownowazony-rozwoj"
+                        class="font-medium hover:text-brand-blue dark:hover:text-brand-cyan transition">Ekologia</a>
+                    <a href="#kontakt"
+                        class="px-6 py-2 rounded-full bg-slate-900 text-white dark:bg-white dark:text-slate-900 font-semibold hover:opacity-90 transition foil-accent">
+                        Kontakt
+                    </a>
+                    <!-- Dark Mode Toggle -->
+                    <button
+                        class="js-theme-toggle p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition">
+                        <i data-lucide="moon" class="block dark:hidden w-5 h-5"></i>
+                        <i data-lucide="sun" class="hidden dark:block w-5 h-5 text-yellow-400"></i>
+                    </button>
+                    <!-- Mobile Menu Icon (Hidden on Desktop) -->
+                    <button class="md:hidden">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Icon (Visible on Mobile Only) -->
+                <div class="md:hidden flex items-center gap-4">
+                    <button
+                        class="js-theme-toggle p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition">
+                        <i data-lucide="moon" class="block dark:hidden w-5 h-5"></i>
+                        <i data-lucide="sun" class="hidden dark:block w-5 h-5 text-yellow-400"></i>
+                    </button>
+                    <button class="md:hidden">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
         </div>
     </nav>
 
@@ -209,30 +310,33 @@
     <header class="relative pt-20 pb-20 lg:pt-32 lg:pb-32 overflow-hidden">
         <!-- Background Decor -->
         <div class="absolute top-0 right-0 -z-10 w-1/2 h-full bg-slate-50 dark:bg-slate-900/50 clip-path-polygon"></div>
-        
+
         <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
             <div class="space-y-8">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-50 dark:bg-green-900/30 text-green-600 dark:text-green-300 text-xs font-bold uppercase tracking-wider">
+                <div
+                    class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-50 dark:bg-green-900/30 text-green-600 dark:text-green-300 text-xs font-bold uppercase tracking-wider">
                     <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
                     Zrównoważony Rozwój
                 </div>
-                
+
                 <h1 class="text-5xl lg:text-7xl font-display font-black leading-[1.1] tracking-tight">
                     Blask Folii.<br>
                     <span class="text-holo">Bez Plastiku.</span>
                 </h1>
-                
+
                 <p class="text-lg text-slate-600 dark:text-slate-400 max-w-lg leading-relaxed">
-                    Poznaj <strong>Unilustre®</strong> – rewolucyjną technologię transferu metalicznego. 
+                    Poznaj <strong>Unilustre®</strong> – rewolucyjną technologię transferu metalicznego.
                     Wyjątkowy efekt wizualny, który jest w 100% przyjazny dla środowiska.
                 </p>
 
                 <div class="flex flex-col sm:flex-row gap-4 pt-4">
-                    <a href="#kontakt" class="inline-flex justify-center items-center px-8 py-4 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition-all shadow-lg shadow-blue-500/30">
+                    <a href="#kontakt"
+                        class="inline-flex justify-center items-center px-8 py-4 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition-all shadow-lg shadow-blue-500/30">
                         Zamów Próbki
                         <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
                     </a>
-                    <a href="#unilustre" class="inline-flex justify-center items-center px-8 py-4 border border-slate-300 dark:border-slate-700 font-bold rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+                    <a href="#unilustre"
+                        class="inline-flex justify-center items-center px-8 py-4 border border-slate-300 dark:border-slate-700 font-bold rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
                         Więcej...
                     </a>
                 </div>
@@ -240,19 +344,24 @@
 
             <div class="relative lg:h-[600px] flex items-center justify-center">
                 <!-- Abstract Geometric Backdrop -->
-                <div class="absolute w-[500px] h-[500px] bg-gradient-to-tr from-purple-200 to-blue-200 dark:from-purple-900/20 dark:to-blue-900/20 rounded-full blur-3xl opacity-50"></div>
-                
+                <div
+                    class="absolute w-[500px] h-[500px] bg-gradient-to-tr from-purple-200 to-blue-200 dark:from-purple-900/20 dark:to-blue-900/20 rounded-full blur-3xl opacity-50">
+                </div>
+
                 <!-- Main Visual (Flower/Nature + Holographic) -->
                 <div class="relative z-10 w-full max-w-md">
-                    <!-- Image logic: Using a placeholder that looks like a metallic/holographic flower -->
-                    <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=1000&auto=format&fit=crop" 
-                         alt="Holographic Texture Flower" 
-                         class="rounded-xl shadow-2xl rotate-3 hover:rotate-0 transition-transform duration-700 ease-out border-4 border-white dark:border-slate-800 object-cover h-[500px] w-full">
-                    
+                    <!-- Image logic: Using a placeholder that looks like a metallic/holographic flower
+                     https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=1000&auto=format&fit=crop -->
+
+                    <img src="leaf.png" alt="Holographic Texture Flower"
+                        class="rounded-xl shadow-2xl rotate-3 hover:rotate-0 transition-transform duration-700 ease-out border-4 border-white dark:border-slate-800 object-cover h-[500px] w-full">
+
                     <!-- Floating Badge -->
-                    <div class="absolute -bottom-6 -left-6 bg-white dark:bg-slate-800 p-6 rounded-lg shadow-xl border border-slate-100 dark:border-slate-700">
+                    <div
+                        class="absolute -bottom-6 -left-6 bg-white dark:bg-slate-800 p-6 rounded-lg shadow-xl border border-slate-100 dark:border-slate-700">
                         <div class="flex items-center gap-4">
-                            <div class="p-3 bg-green-100 dark:bg-green-900/30 rounded-full text-green-600 dark:text-green-400">
+                            <div
+                                class="p-3 bg-green-100 dark:bg-green-900/30 rounded-full text-green-600 dark:text-green-400">
                                 <i data-lucide="leaf" class="w-6 h-6"></i>
                             </div>
                             <div>
@@ -269,13 +378,20 @@
     <!-- Social Proof -->
     <section class="py-12 border-y border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50">
         <div class="max-w-7xl mx-auto px-6">
-            <p class="text-center text-sm font-semibold text-slate-400 mb-8 uppercase tracking-widest">Zaufali nam liderzy branży opakowaniowej</p>
-            <div class="flex flex-wrap justify-center gap-12 lg:gap-20 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+            <p class="text-center text-sm font-semibold text-slate-400 mb-8 uppercase tracking-widest">Zaufali nam
+                liderzy branży opakowaniowej</p>
+            <div
+                class="flex flex-wrap justify-center gap-12 lg:gap-20 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
                 <!-- Simulated Logos (Text for mockup) -->
-                <span class="text-2xl font-bold font-sans text-slate-800 dark:text-slate-200 flex items-center gap-2"><i data-lucide="box" class="w-6 h-6"></i> PACKGroup</span>
-                <span class="text-2xl font-bold font-serif text-slate-800 dark:text-slate-200 flex items-center gap-2"><i data-lucide="gem" class="w-6 h-6"></i> LUXPRINT</span>
-                <span class="text-2xl font-bold font-mono text-slate-800 dark:text-slate-200 flex items-center gap-2"><i data-lucide="printer" class="w-6 h-6"></i> DRUK24</span>
-                <span class="text-2xl font-bold font-sans text-slate-800 dark:text-slate-200 flex items-center gap-2"><i data-lucide="layers" class="w-6 h-6"></i> MULTIFOIL</span>
+                <span class="text-2xl font-bold font-sans text-slate-800 dark:text-slate-200 flex items-center gap-2"><i
+                        data-lucide="box" class="w-6 h-6"></i> PACKGroup</span>
+                <span
+                    class="text-2xl font-bold font-serif text-slate-800 dark:text-slate-200 flex items-center gap-2"><i
+                        data-lucide="gem" class="w-6 h-6"></i> LUXPRINT</span>
+                <span class="text-2xl font-bold font-mono text-slate-800 dark:text-slate-200 flex items-center gap-2"><i
+                        data-lucide="printer" class="w-6 h-6"></i> DRUK24</span>
+                <span class="text-2xl font-bold font-sans text-slate-800 dark:text-slate-200 flex items-center gap-2"><i
+                        data-lucide="layers" class="w-6 h-6"></i> MULTIFOIL</span>
             </div>
         </div>
     </section>
@@ -286,9 +402,13 @@
             <div class="product-highlight">
                 <div class="product-viz">
                     <!-- Geometric Background Elements -->
-                    <div style="position:absolute; width: 80%; height: 80%; border: 1px solid rgba(0,0,0,0.1); border-radius: 50%;"></div>
-                    <div style="position:absolute; width: 60%; height: 60%; border: 1px solid rgba(0,0,0,0.1); border-radius: 50%;"></div>
-                    
+                    <div
+                        style="position:absolute; width: 80%; height: 80%; border: 1px solid rgba(0,0,0,0.1); border-radius: 50%;">
+                    </div>
+                    <div
+                        style="position:absolute; width: 60%; height: 60%; border: 1px solid rgba(0,0,0,0.1); border-radius: 50%;">
+                    </div>
+
                     <!-- Simulated Product (Red Metallic Box) -->
                     <div class="foil-card">
                         <span class="foil-text">Unilustre®</span>
@@ -297,23 +417,31 @@
                 <div class="product-info">
                     <div class="section-header">
                         <span class="subtitle">Flagowy Produkt</span>
-                        <h2 class="text-slate-900 dark:text-white">Unilustre® <span style="font-weight:300; color:var(--text-secondary)">Technologia Transferu</span></h2>
+                        <h2 class="text-slate-900 dark:text-white">Unilustre® <span
+                                style="font-weight:300; color:var(--text-secondary)">Technologia Transferu</span></h2>
                     </div>
                     <p style="margin-bottom: 20px; font-size:1.1rem;" class="text-slate-600 dark:text-slate-400">
-                        Unilustre® to proces, który przenosi metalizowaną warstwę na papier lub karton, a następnie usuwa folię nośną (PET). Rezultatem jest olśniewające opakowanie, które jest <strong>w pełni repulpowalne i recyklingowalne</strong>.
+                        Unilustre® to proces, który przenosi metalizowaną warstwę na papier lub karton, a następnie
+                        usuwa folię nośną (PET). Rezultatem jest olśniewające opakowanie, które jest <strong>w pełni
+                            repulpowalne i recyklingowalne</strong>.
                     </p>
                     <ul style="list-style:none; margin-bottom: 30px;">
-                        <li style="margin-bottom:10px; display:flex; align-items:center; gap:10px;" class="text-slate-700 dark:text-slate-300">
+                        <li style="margin-bottom:10px; display:flex; align-items:center; gap:10px;"
+                            class="text-slate-700 dark:text-slate-300">
                             <span style="color:#7ab800">✔</span> Brak warstwy plastikowej na finalnym produkcie
                         </li>
-                        <li style="margin-bottom:10px; display:flex; align-items:center; gap:10px;" class="text-slate-700 dark:text-slate-300">
+                        <li style="margin-bottom:10px; display:flex; align-items:center; gap:10px;"
+                            class="text-slate-700 dark:text-slate-300">
                             <span style="color:#7ab800">✔</span> Idealne pod nadruk UV i konwencjonalny
                         </li>
-                        <li style="margin-bottom:10px; display:flex; align-items:center; gap:10px;" class="text-slate-700 dark:text-slate-300">
+                        <li style="margin-bottom:10px; display:flex; align-items:center; gap:10px;"
+                            class="text-slate-700 dark:text-slate-300">
                             <span style="color:#7ab800">✔</span> Dostępne efekty holograficzne i soczewkowe
                         </li>
                     </ul>
-                    <a href="#kontakt" style="color:#005596; font-weight:700; text-decoration:none; border-bottom:2px solid #005596;">Pobierz specyfikację techniczną →</a>
+                    <a href="#kontakt"
+                        style="color:#005596; font-weight:700; text-decoration:none; border-bottom:2px solid #005596;">Pobierz
+                        specyfikację techniczną →</a>
                 </div>
             </div>
         </div>
@@ -325,89 +453,118 @@
             <div class="text-center max-w-2xl mx-auto mb-20">
                 <h2 class="text-3xl md:text-4xl font-bold mb-4">Nasze rozwiązania</h2>
                 <div class="h-1 w-20 bg-blue-600 mx-auto rounded-full mb-6"></div>
-                <p class="text-slate-600 dark:text-slate-400">Oferujemy szeroką gamę laminatów i folii, które podnoszą wartość estetyczną i wytrzymałość każdego opakowania.</p>
+                <p class="text-slate-600 dark:text-slate-400">Oferujemy szeroką gamę laminatów i folii, które podnoszą
+                    wartość estetyczną i wytrzymałość każdego opakowania.</p>
             </div>
 
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- Product 1 -->
-                <div class="card-hover group bg-white dark:bg-slate-900 p-8 rounded-2xl border border-slate-100 dark:border-slate-800 relative overflow-hidden">
-                    <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/5 rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-500"></div>
-                    <div class="w-14 h-14 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-lg flex items-center justify-center mb-6">
+                <div
+                    class="card-hover group bg-white dark:bg-slate-900 p-8 rounded-2xl border border-slate-100 dark:border-slate-800 relative overflow-hidden">
+                    <div
+                        class="absolute top-0 right-0 w-32 h-32 bg-blue-500/5 rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-500">
+                    </div>
+                    <div
+                        class="w-14 h-14 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-lg flex items-center justify-center mb-6">
                         <i data-lucide="layers" class="w-7 h-7"></i>
                     </div>
                     <h3 class="text-xl font-bold mb-3">Laminacja "Na Mokro"</h3>
                     <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">
-                        Idealna gładkość i zabezpieczenie druku. Stosujemy kleje wodne najwyższej jakości, bezpieczne dla żywności.
+                        Idealna gładkość i zabezpieczenie druku. Stosujemy kleje wodne najwyższej jakości, bezpieczne
+                        dla żywności.
                     </p>
-                    <a href="#" class="text-blue-600 dark:text-blue-400 font-bold text-sm flex items-center gap-1 group-hover:gap-2 transition-all">
+                    <a href="#"
+                        class="text-blue-600 dark:text-blue-400 font-bold text-sm flex items-center gap-1 group-hover:gap-2 transition-all">
                         Szczegóły <i data-lucide="arrow-right" class="w-4 h-4"></i>
                     </a>
                 </div>
 
                 <!-- Product 2 -->
-                <div class="card-hover group bg-white dark:bg-slate-900 p-8 rounded-2xl border border-slate-100 dark:border-slate-800 relative overflow-hidden">
-                    <div class="absolute top-0 right-0 w-32 h-32 bg-purple-500/5 rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-500"></div>
-                    <div class="w-14 h-14 bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 rounded-lg flex items-center justify-center mb-6">
+                <div
+                    class="card-hover group bg-white dark:bg-slate-900 p-8 rounded-2xl border border-slate-100 dark:border-slate-800 relative overflow-hidden">
+                    <div
+                        class="absolute top-0 right-0 w-32 h-32 bg-purple-500/5 rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-500">
+                    </div>
+                    <div
+                        class="w-14 h-14 bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 rounded-lg flex items-center justify-center mb-6">
                         <i data-lucide="sparkles" class="w-7 h-7"></i>
                     </div>
                     <h3 class="text-xl font-bold mb-3">Folie Holograficzne</h3>
                     <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">
-                        Unikalne efekty świetlne, które wyróżnią produkt na półce. Dostępne wzory standardowe oraz customowe.
+                        Unikalne efekty świetlne, które wyróżnią produkt na półce. Dostępne wzory standardowe oraz
+                        customowe.
                     </p>
-                    <a href="#" class="text-purple-600 dark:text-purple-400 font-bold text-sm flex items-center gap-1 group-hover:gap-2 transition-all">
+                    <a href="#"
+                        class="text-purple-600 dark:text-purple-400 font-bold text-sm flex items-center gap-1 group-hover:gap-2 transition-all">
                         Wzornik <i data-lucide="arrow-right" class="w-4 h-4"></i>
                     </a>
                 </div>
 
                 <!-- Product 3 -->
-                <div class="card-hover group bg-white dark:bg-slate-900 p-8 rounded-2xl border border-slate-100 dark:border-slate-800 relative overflow-hidden">
-                    <div class="absolute top-0 right-0 w-32 h-32 bg-gray-500/5 rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-500"></div>
-                    <div class="w-14 h-14 bg-gray-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-lg flex items-center justify-center mb-6">
+                <div
+                    class="card-hover group bg-white dark:bg-slate-900 p-8 rounded-2xl border border-slate-100 dark:border-slate-800 relative overflow-hidden">
+                    <div
+                        class="absolute top-0 right-0 w-32 h-32 bg-gray-500/5 rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-500">
+                    </div>
+                    <div
+                        class="w-14 h-14 bg-gray-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-lg flex items-center justify-center mb-6">
                         <i data-lucide="maximize" class="w-7 h-7"></i>
                     </div>
                     <h3 class="text-xl font-bold mb-3">Karton Metalizowany</h3>
                     <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">
-                        Połączenie sztywności kartonu z metalicznym blyskiem folii PET/OPP. Doskonały do opakowań premium.
+                        Połączenie sztywności kartonu z metalicznym blyskiem folii PET/OPP. Doskonały do opakowań
+                        premium.
                     </p>
-                    <a href="#" class="text-slate-700 dark:text-slate-300 font-bold text-sm flex items-center gap-1 group-hover:gap-2 transition-all">
+                    <a href="#"
+                        class="text-slate-700 dark:text-slate-300 font-bold text-sm flex items-center gap-1 group-hover:gap-2 transition-all">
                         Specyfikacja <i data-lucide="arrow-right" class="w-4 h-4"></i>
                     </a>
                 </div>
 
                 <!-- Product 4 -->
-                <div class="card-hover group bg-white dark:bg-slate-900 p-8 rounded-2xl border border-slate-100 dark:border-slate-800 relative overflow-hidden">
-                    <div class="w-14 h-14 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-lg flex items-center justify-center mb-6">
+                <div
+                    class="card-hover group bg-white dark:bg-slate-900 p-8 rounded-2xl border border-slate-100 dark:border-slate-800 relative overflow-hidden">
+                    <div
+                        class="w-14 h-14 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-lg flex items-center justify-center mb-6">
                         <i data-lucide="shield-check" class="w-7 h-7"></i>
                     </div>
                     <h3 class="text-xl font-bold mb-3">Folie Soft Touch</h3>
                     <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">
-                        Aksamitne w dotyku wykończenie, które dodaje elegancji i jest odporne na zarysowania i ślady palców.
+                        Aksamitne w dotyku wykończenie, które dodaje elegancji i jest odporne na zarysowania i ślady
+                        palców.
                     </p>
-                    <a href="#" class="text-indigo-600 dark:text-indigo-400 font-bold text-sm flex items-center gap-1 group-hover:gap-2 transition-all">
+                    <a href="#"
+                        class="text-indigo-600 dark:text-indigo-400 font-bold text-sm flex items-center gap-1 group-hover:gap-2 transition-all">
                         Szczegóły <i data-lucide="arrow-right" class="w-4 h-4"></i>
                     </a>
                 </div>
 
                 <!-- Product 5 -->
-                <div class="card-hover group bg-white dark:bg-slate-900 p-8 rounded-2xl border border-slate-100 dark:border-slate-800 relative overflow-hidden">
-                    <div class="w-14 h-14 bg-teal-100 dark:bg-teal-900/30 text-teal-600 dark:text-teal-400 rounded-lg flex items-center justify-center mb-6">
+                <div
+                    class="card-hover group bg-white dark:bg-slate-900 p-8 rounded-2xl border border-slate-100 dark:border-slate-800 relative overflow-hidden">
+                    <div
+                        class="w-14 h-14 bg-teal-100 dark:bg-teal-900/30 text-teal-600 dark:text-teal-400 rounded-lg flex items-center justify-center mb-6">
                         <i data-lucide="recycle" class="w-7 h-7"></i>
                     </div>
                     <h3 class="text-xl font-bold mb-3">Eco-Laminacja</h3>
                     <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">
                         Biodegradowalne folie octanowe (celulozowe). Odpowiedzialny wybór dla nowoczesnych marek.
                     </p>
-                    <a href="#" class="text-teal-600 dark:text-teal-400 font-bold text-sm flex items-center gap-1 group-hover:gap-2 transition-all">
+                    <a href="#"
+                        class="text-teal-600 dark:text-teal-400 font-bold text-sm flex items-center gap-1 group-hover:gap-2 transition-all">
                         Certyfikaty <i data-lucide="arrow-right" class="w-4 h-4"></i>
                     </a>
                 </div>
 
                 <!-- CTA Card -->
-                <div class="bg-slate-900 dark:bg-blue-600 p-8 rounded-2xl flex flex-col justify-center items-center text-center relative overflow-hidden">
+                <div
+                    class="bg-slate-900 dark:bg-blue-600 p-8 rounded-2xl flex flex-col justify-center items-center text-center relative overflow-hidden">
                     <div class="absolute inset-0 bg-holo-gradient opacity-10"></div>
                     <h3 class="text-xl font-bold text-white mb-2 z-10">Niestandardowe zlecenie?</h3>
-                    <p class="text-slate-300 dark:text-blue-100 text-sm mb-6 z-10">Realizujemy projekty na specjalne zamówienie.</p>
-                    <a href="#kontakt" class="px-6 py-3 bg-white text-slate-900 font-bold rounded-sm w-full hover:bg-slate-100 transition-colors z-10">
+                    <p class="text-slate-300 dark:text-blue-100 text-sm mb-6 z-10">Realizujemy projekty na specjalne
+                        zamówienie.</p>
+                    <a href="#kontakt"
+                        class="px-6 py-3 bg-white text-slate-900 font-bold rounded-sm w-full hover:bg-slate-100 transition-colors z-10">
                         Skontaktuj się
                     </a>
                 </div>
@@ -420,77 +577,112 @@
         <div class="max-w-7xl mx-auto px-6">
             <div class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
                 <div>
-                    <span class="text-slate-500 dark:text-slate-400 font-bold uppercase text-sm">Produkcja w Polsce</span>
-                    <h2 class="text-3xl lg:text-4xl font-bold mt-2 text-slate-900 dark:text-white">Rozwiązania dla Branży spożywczej</h2>
+                    <span class="text-slate-500 dark:text-slate-400 font-bold uppercase text-sm">Produkcja w
+                        Polsce</span>
+                    <h2 class="text-3xl lg:text-4xl font-bold mt-2 text-slate-900 dark:text-white">Rozwiązania dla
+                        Branży spożywczej</h2>
                 </div>
                 <p class="max-w-md text-slate-600 dark:text-slate-400 text-sm">
-                    Nasz polski zakład oferuje specjalistyczne produkty laminowane, spełniające rygorystyczne normy kontaktu z żywnością.
+                    Nasz polski zakład oferuje specjalistyczne produkty laminowane, spełniające rygorystyczne normy
+                    kontaktu z żywnością.
                 </p>
             </div>
 
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                
+
                 <!-- Product 1: Baking Board -->
                 <div class="glass-card p-6 rounded-xl hover-lift group relative overflow-hidden">
                     <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
-                        <svg class="w-24 h-24" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1010 10A10 10 0 0012 2zm0 18a8 8 0 118-8 8 8 0 01-8 8z"/></svg>
+                        <svg class="w-24 h-24" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2a10 10 0 1010 10A10 10 0 0012 2zm0 18a8 8 0 118-8 8 8 0 01-8 8z" />
+                        </svg>
                     </div>
-                    <div class="w-10 h-10 mb-4 bg-orange-100 dark:bg-orange-900/40 text-orange-600 rounded-lg flex items-center justify-center">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 14v6m-3-3h6M6 10h2a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v2a2 2 0 002 2zm10 0h2a2 2 0 002-2V6a2 2 0 00-2-2h-2a2 2 0 00-2 2v2a2 2 0 002 2zM6 20h2a2 2 0 002-2v-2a2 2 0 00-2-2H6a2 2 0 00-2 2v2a2 2 0 002 2z"></path></svg>
+                    <div
+                        class="w-10 h-10 mb-4 bg-orange-100 dark:bg-orange-900/40 text-orange-600 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 14v6m-3-3h6M6 10h2a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v2a2 2 0 002 2zm10 0h2a2 2 0 002-2V6a2 2 0 00-2-2h-2a2 2 0 00-2 2v2a2 2 0 002 2zM6 20h2a2 2 0 002-2v-2a2 2 0 00-2-2H6a2 2 0 00-2 2v2a2 2 0 002 2z">
+                            </path>
+                        </svg>
                     </div>
                     <h3 class="text-lg font-bold mb-2">Baking Board</h3>
                     <p class="text-xs text-slate-500 dark:text-slate-400 mb-4 h-16">
-                        Podkłady cukiernicze odporne na wodę i tłuszcze. Dedykowane do pieczenia w wysokich temperaturach.
+                        Podkłady cukiernicze odporne na wodę i tłuszcze. Dedykowane do pieczenia w wysokich
+                        temperaturach.
                     </p>
                     <ul class="text-xs space-y-2 text-slate-700 dark:text-slate-300">
-                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>Oven Safe</li>
-                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>Wodoodporne</li>
+                        <li class="flex items-center gap-2"><span
+                                class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>Oven Safe</li>
+                        <li class="flex items-center gap-2"><span
+                                class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>Wodoodporne</li>
                     </ul>
                 </div>
 
                 <!-- Product 2: Susceptor -->
                 <div class="glass-card p-6 rounded-xl hover-lift group relative overflow-hidden">
-                    <div class="w-10 h-10 mb-4 bg-red-100 dark:bg-red-900/40 text-red-600 rounded-lg flex items-center justify-center">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    <div
+                        class="w-10 h-10 mb-4 bg-red-100 dark:bg-red-900/40 text-red-600 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
                     </div>
                     <h3 class="text-lg font-bold mb-2">Susceptor</h3>
                     <p class="text-xs text-slate-500 dark:text-slate-400 mb-4 h-16">
-                        Inteligentne opakowania do mikrofalówek. Koncentrują energię cieplną, zapewniając chrupkość potraw.
+                        Inteligentne opakowania do mikrofalówek. Koncentrują energię cieplną, zapewniając chrupkość
+                        potraw.
                     </p>
                     <ul class="text-xs space-y-2 text-slate-700 dark:text-slate-300">
-                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>Microwave Safe</li>
-                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>Crisping Tech</li>
+                        <li class="flex items-center gap-2"><span
+                                class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>Microwave Safe</li>
+                        <li class="flex items-center gap-2"><span
+                                class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>Crisping Tech</li>
                     </ul>
                 </div>
 
                 <!-- Product 3: Barrier Board -->
                 <div class="glass-card p-6 rounded-xl hover-lift group relative overflow-hidden border-green-500/20">
                     <div class="absolute top-0 right-0 w-16 h-16 bg-green-500/10 rounded-bl-full -mr-4 -mt-4"></div>
-                    <div class="w-10 h-10 mb-4 bg-green-100 dark:bg-green-900/40 text-green-600 rounded-lg flex items-center justify-center">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"></path></svg>
+                    <div
+                        class="w-10 h-10 mb-4 bg-green-100 dark:bg-green-900/40 text-green-600 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064">
+                            </path>
+                        </svg>
                     </div>
                     <h3 class="text-lg font-bold mb-2">Barrier Board</h3>
                     <p class="text-xs text-slate-500 dark:text-slate-400 mb-4 h-16">
-                        Ekologiczna tektura barierowa. Odporna na tłuszcze, oleje oraz skrajne temperatury (mrożenie/pieczenie).
+                        Ekologiczna tektura barierowa. Odporna na tłuszcze, oleje oraz skrajne temperatury
+                        (mrożenie/pieczenie).
                     </p>
                     <ul class="text-xs space-y-2 text-slate-700 dark:text-slate-300">
-                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>Compost Home</li>
-                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>Eco-Barrier</li>
+                        <li class="flex items-center gap-2"><span
+                                class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>Compost Home</li>
+                        <li class="flex items-center gap-2"><span
+                                class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>Eco-Barrier</li>
                     </ul>
                 </div>
 
                 <!-- Product 4: Standard PET -->
                 <div class="glass-card p-6 rounded-xl hover-lift group relative overflow-hidden">
-                    <div class="w-10 h-10 mb-4 bg-yellow-100 dark:bg-yellow-900/40 text-yellow-600 rounded-lg flex items-center justify-center">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                    <div
+                        class="w-10 h-10 mb-4 bg-yellow-100 dark:bg-yellow-900/40 text-yellow-600 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                        </svg>
                     </div>
                     <h3 class="text-lg font-bold mb-2">Laminacja PET</h3>
                     <p class="text-xs text-slate-500 dark:text-slate-400 mb-4 h-16">
-                        Klasyczna laminacja Silver & Gold. Najwyższa wytrzymałość mechaniczna i eleganckie wykończenie opakowań.
+                        Klasyczna laminacja Silver & Gold. Najwyższa wytrzymałość mechaniczna i eleganckie wykończenie
+                        opakowań.
                     </p>
                     <ul class="text-xs space-y-2 text-slate-700 dark:text-slate-300">
-                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-slate-400 rounded-full"></span>High Gloss</li>
-                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-slate-400 rounded-full"></span>Durable</li>
+                        <li class="flex items-center gap-2"><span
+                                class="w-1.5 h-1.5 bg-slate-400 rounded-full"></span>High Gloss</li>
+                        <li class="flex items-center gap-2"><span
+                                class="w-1.5 h-1.5 bg-slate-400 rounded-full"></span>Durable</li>
                     </ul>
                 </div>
             </div>
@@ -498,23 +690,40 @@
     </section>
 
     <!-- Visual Divider -->
-    <div class="h-1 w-full bg-gradient-to-r from-slate-200 via-blue-500 to-slate-200 dark:from-slate-900 dark:via-blue-800 dark:to-slate-900 opacity-50"></div>
-    
+    <div
+        class="h-1 w-full bg-gradient-to-r from-slate-200 via-blue-500 to-slate-200 dark:from-slate-900 dark:via-blue-800 dark:to-slate-900 opacity-50">
+    </div>
+
     <!-- Powerful Typography / CTA Section -->
-    <section class="py-32 bg-slate-900 dark:bg-black relative overflow-hidden flex items-center justify-center text-center">
+    <section
+        class="py-24 bg-slate-900 dark:bg-black relative overflow-hidden flex items-center justify-center text-center">
         <!-- Background Gradients -->
-        <div class="absolute top-1/2 left-1/4 w-[500px] h-[500px] bg-blue-600/20 rounded-full blur-[100px] -translate-y-1/2"></div>
+        <div
+            class="absolute top-1/2 left-1/4 w-[500px] h-[500px] bg-blue-600/20 rounded-full blur-[100px] -translate-y-1/2">
+        </div>
         <div class="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-purple-600/20 rounded-full blur-[100px]"></div>
 
         <div class="relative z-10 max-w-4xl px-6">
-            <h2 class="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white tracking-tight mb-8">
-                Wyróżnij się albo <br>
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-slate-400 to-slate-600">zgiń w tłumie.</span>
+            <h2 class="text-4xl md:text-6xl font-display font-bold text-white mb-6">
+                Stwórzmy razem <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan to-brand-green">coś
+                    genialnego.</span>
             </h2>
             <p class="text-lg md:text-xl text-slate-400 mb-10 max-w-2xl mx-auto">
-                We are the world’s leading innovator in sustainable, laminating, coating and metallizing technology. For over 50 years Unifoil® has focused on providing product specific and the dynamic requirements within the speciality packaging and printing services for some of the world’s largest brands. We have the product, the experience and the expertise to help transform your ideas into a successful, commercially viable product whilst adhering to environmental requirements where necessary.
+                Jesteśmy światowym liderem innowacji w dziedzinie zrównoważonych technologii laminowania, powlekania i
+                metalizacji. Od ponad 50 lat Unifoil® koncentruje się na dostarczaniu rozwiązań dopasowanych do
+                konkretnych produktów oraz dynamicznych wymagań w sektorze opakowań specjalistycznych i usług
+                poligraficznych dla największych światowych marek. Posiadamy produkt, doświadczenie i wiedzę
+                specjalistyczną, które pozwolą przekształcić Twoje pomysły w sukces rynkowy, przy jednoczesnym
+                zachowaniu dbałości o wymogi ochrony środowiska.
+                <!-- We are the world’s leading innovator in sustainable, laminating, coating and metallizing technology. For
+                over 50 years Unifoil® has focused on providing product specific and the dynamic requirements within the
+                speciality packaging and printing services for some of the world’s largest brands. We have the product,
+                the experience and the expertise to help transform your ideas into a successful, commercially viable
+                product whilst adhering to environmental requirements where necessary. -->
             </p>
-            <a href="#kontakt" class="inline-block px-10 py-5 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-bold text-lg rounded-sm shadow-xl shadow-purple-500/20 transition-all transform hover:scale-105">
+            <a href="#kontakt"
+                class="inline-block px-10 py-5 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-bold text-lg rounded-sm shadow-xl shadow-purple-500/20 transition-all transform hover:scale-105">
                 Rozpocznij Współpracę
             </a>
         </div>
@@ -523,12 +732,13 @@
     <!-- Contact & Footer -->
     <section id="kontakt" class="py-24 bg-slate-50 dark:bg-slate-900 relative">
         <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16">
-            
+
             <!-- Contact Info -->
             <div>
                 <h3 class="text-3xl font-bold mb-6">Jesteśmy do Twojej dyspozycji</h3>
                 <p class="text-slate-600 dark:text-slate-400 mb-12">
-                    Masz pytania dotyczące technologii? Potrzebujesz wyceny dla dużej partii materiału? Nasi eksperci pomogą Ci dobrać najlepsze rozwiązanie.
+                    Masz pytania dotyczące technologii? Potrzebujesz wyceny dla dużej partii materiału? Nasi eksperci
+                    pomogą Ci dobrać najlepsze rozwiązanie.
                 </p>
 
                 <div class="space-y-6">
@@ -548,7 +758,8 @@
                         </div>
                         <div>
                             <p class="font-bold text-lg">Email</p>
-                            <a href="mailto:contact@unifoil.com" class="text-slate-500 hover:text-blue-600">contact@unifoil.com</a>
+                            <a href="mailto:contact@unifoil.com"
+                                class="text-slate-500 hover:text-blue-600">contact@unifoil.com</a>
                         </div>
                     </div>
 
@@ -565,30 +776,36 @@
             </div>
 
             <!-- Form -->
-            <div class="bg-white dark:bg-slate-950 p-8 md:p-10 rounded-3xl shadow-xl shadow-slate-200/50 dark:shadow-none border border-slate-100 dark:border-slate-800">
+            <div
+                class="bg-white dark:bg-slate-950 p-8 md:p-10 rounded-3xl shadow-xl shadow-slate-200/50 dark:shadow-none border border-slate-100 dark:border-slate-800">
                 <form class="space-y-6">
                     <div class="grid grid-cols-2 gap-6">
                         <div class="space-y-2">
                             <label class="text-xs font-bold uppercase text-slate-500 tracking-wider">Imię</label>
-                            <input type="text" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all">
+                            <input type="text"
+                                class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <div class="space-y-2">
                             <label class="text-xs font-bold uppercase text-slate-500 tracking-wider">Nazwisko</label>
-                            <input type="text" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all">
+                            <input type="text"
+                                class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                     </div>
 
                     <div class="space-y-2">
                         <label class="text-xs font-bold uppercase text-slate-500 tracking-wider">Email Firmowy</label>
-                        <input type="email" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all">
+                        <input type="email"
+                            class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all">
                     </div>
 
                     <div class="space-y-2">
                         <label class="text-xs font-bold uppercase text-slate-500 tracking-wider">Wiadomość</label>
-                        <textarea rows="4" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"></textarea>
+                        <textarea rows="4"
+                            class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"></textarea>
                     </div>
 
-                    <button type="button" class="w-full py-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold rounded-lg hover:opacity-90 transition-opacity">
+                    <button type="button"
+                        class="w-full py-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold rounded-lg hover:opacity-90 transition-opacity">
                         Wyślij Wiadomość
                     </button>
                 </form>
@@ -602,9 +819,12 @@
                 &copy; 2023 Unifoil. Wszelkie prawa zastrzeżone.
             </div>
             <div class="flex gap-6">
-                <a href="#" class="text-slate-400 hover:text-blue-600 transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
-                <a href="#" class="text-slate-400 hover:text-blue-600 transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a>
-                <a href="#" class="text-slate-400 hover:text-blue-600 transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                <a href="#" class="text-slate-400 hover:text-blue-600 transition-colors"><i data-lucide="linkedin"
+                        class="w-5 h-5"></i></a>
+                <a href="#" class="text-slate-400 hover:text-blue-600 transition-colors"><i data-lucide="facebook"
+                        class="w-5 h-5"></i></a>
+                <a href="#" class="text-slate-400 hover:text-blue-600 transition-colors"><i data-lucide="instagram"
+                        class="w-5 h-5"></i></a>
             </div>
         </div>
     </footer>
@@ -615,17 +835,28 @@
         lucide.createIcons();
 
         // Dark Mode Logic
-        const themeToggleBtn = document.getElementById('theme-toggle');
+        // Dark Mode Logic
+        const themeToggleBtns = document.querySelectorAll('.js-theme-toggle');
         const htmlElement = document.documentElement;
 
-        // Check system preference
-        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // Check local storage or system preference
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
             htmlElement.classList.add('dark');
+        } else {
+            htmlElement.classList.remove('dark');
         }
 
-        themeToggleBtn.addEventListener('click', () => {
-            htmlElement.classList.toggle('dark');
+        themeToggleBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                htmlElement.classList.toggle('dark');
+                if (htmlElement.classList.contains('dark')) {
+                    localStorage.theme = 'dark';
+                } else {
+                    localStorage.theme = 'light';
+                }
+            });
         });
     </script>
 </body>
+
 </html>
